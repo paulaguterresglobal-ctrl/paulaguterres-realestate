@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paula Gutérres · Corretora de Imóveis em Balneário Camboriú · Associada REMAX</title>
+<meta name="claude:search" content="Prévia do site pessoal de uma corretora de imóveis em Balneário Camboriú. Página única e interativa com vídeo da cidade, método em etapas, simulador de busca de imóvel, filtros de imóveis, linha do tempo, perguntas frequentes e contato. Visual em pérola, areia, sálvia, verde-mata e dourado, com títulos em serifa.">
+<meta name="description" content="Paula Gutérres, corretora de imóveis associada REMAX Soma Prime em Balneário Camboriú. Compra, venda e avaliação de apartamentos no Centro e na Barra Sul. Atendimento em português, inglês e espanhol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#B8913F;--gold2:#D4AF5A;--sage:#5F7A62;--sage2:#9DB09A;--mata:#002A1E;--mata2:#0d3d2d;--perola:#F5F0E6;--bg:#FBF8F2;--areia:#C9B48A;--ink:#1F2A24;--line:#e4dccb;--muted:#5b625d}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.6 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.brand b,.num b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--mata)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.kicker{display:block;font-size:13px;font-weight:600;color:var(--sage);margin-bottom:14px;letter-spacing:.02em}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.08;margin-bottom:14px}
+.sub{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:44px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,background .2s,color .2s;font-family:inherit;min-height:44px}
+.btn:hover{transform:translateY(-2px)}
+.dark{background:var(--mata);color:var(--perola)}.dark:hover{background:var(--mata2)}
+.gold{background:var(--gold2);color:var(--mata)}.gold:hover{background:#e3c06a}
+.line{background:transparent;border:1.5px solid var(--mata);color:var(--mata)}.line:hover{background:var(--mata);color:var(--perola)}
+.line.w{border-color:var(--perola);color:var(--perola)}.line.w:hover{background:var(--perola);color:var(--mata)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold2);z-index:30}
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{text-decoration:none;line-height:1.15}
+.brand b{display:block;font-size:25px;font-weight:600}
+.brand span{font-size:12px;color:var(--muted)}
+nav{display:flex;align-items:center;gap:26px}
+nav a{text-decoration:none;font-size:14px;font-weight:500;color:var(--mata);position:relative}
+nav a:not(.btn):after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--gold);transition:width .25s}
+nav a:not(.btn):hover:after{width:100%}
+nav .btn{padding:10px 18px;font-size:14px}
+#menu{display:none;background:none;border:0;font-size:26px;color:var(--mata);cursor:pointer;width:44px;height:44px}
+.hero{background:var(--perola);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:80px}
+h1{font-size:clamp(42px,6vw,66px);line-height:1.03;margin-bottom:22px}
+.rot{display:inline-block;font-style:italic;color:var(--sage);border-bottom:1px solid var(--areia);transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(10px)}
+.lead{font-size:18px;color:#3d4540;max-width:520px;margin-bottom:30px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.id{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.id b{color:var(--mata)}
+.pic{position:relative}
+.pic img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:220px 220px 10px 10px;display:block;will-change:transform}
+.badge{position:absolute;left:-26px;bottom:34px;background:var(--bg);padding:14px 18px;border-radius:14px;box-shadow:0 14px 34px rgba(0,42,30,.14);font-size:13px;font-weight:600;color:var(--mata);max-width:300px}
+.badge small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.langs{display:flex;gap:6px;margin-top:8px}
+.langs button{border:1px solid var(--line);background:var(--perola);border-radius:999px;padding:6px 12px;font:600 12px Inter,sans-serif;color:var(--mata);cursor:pointer}
+.langs button.on{background:var(--mata);color:var(--perola);border-color:var(--mata)}
+.hello{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;font-weight:500;color:var(--sage);margin-top:8px;min-height:26px}
+.film{position:relative;height:min(78vh,640px);overflow:hidden;background:var(--mata)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,42,30,.15),rgba(0,42,30,.65))}
+.film .cap{position:absolute;left:0;right:0;bottom:56px;z-index:2;color:var(--perola)}
+.film h2{color:var(--perola);max-width:720px}
+.film p{max-width:520px;color:#e9e3d6}
+.pause{position:absolute;right:24px;top:24px;z-index:3;background:rgba(245,240,230,.2);border:1px solid rgba(245,240,230,.5);color:var(--perola);border-radius:999px;width:44px;height:44px;cursor:pointer;font-size:14px}
+.steps{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tabs button{display:flex;gap:14px;align-items:center;text-align:left;background:transparent;border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;font:500 15px Inter,sans-serif;color:var(--mata);transition:.2s}
+.tabs button i{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold);width:22px}
+.tabs button.on{background:var(--mata);color:var(--perola);border-color:var(--mata)}
+.tabs button.on i{color:var(--gold2)}
+.stage{background:var(--perola);border-radius:22px;padding:44px;min-height:330px}
+.stage h3{font-size:34px;margin-bottom:12px}
+.stage p{font-size:16px;color:#3d4540;max-width:560px}
+.stage ul{margin-top:20px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stage li{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:14px}
+.stage li:before{content:"✓ ";color:var(--gold);font-weight:700}
+.prog{height:3px;background:var(--line);border-radius:3px;margin-top:28px;overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--gold2)}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.switch{display:inline-flex;background:var(--perola);border-radius:999px;padding:5px;margin-bottom:34px;border:1px solid var(--line)}
+.switch button{border:0;background:transparent;border-radius:999px;padding:12px 26px;font:600 15px Inter,sans-serif;color:var(--mata);cursor:pointer;min-height:44px}
+.switch button.on{background:var(--mata);color:var(--perola)}
+.vc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.vc .card{background:var(--mata);color:var(--perola);border-radius:22px;padding:44px}
+.vc .card h3{color:var(--perola);font-size:36px;margin-bottom:12px}
+.vc .card p{color:#d8e0d6;margin-bottom:26px}
+.vc .list{display:grid;gap:12px}
+.vc .list div{background:var(--perola);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.vc .list b{display:block;color:var(--mata);font-weight:600}
+.vc .list span{font-size:14px;color:var(--muted)}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold2);color:var(--mata);display:grid;place-items:center;font-weight:700;font-size:13px}
+.quiz{background:var(--perola)}
+.qbox{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.qs{background:var(--bg);border-radius:22px;padding:36px;border:1px solid var(--line)}
+.q{margin-bottom:24px}.q:last-child{margin-bottom:0}
+.q label{display:block;font-weight:600;color:var(--mata);margin-bottom:10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--perola);border-radius:999px;padding:10px 16px;font:500 14px Inter,sans-serif;color:var(--mata);cursor:pointer;min-height:44px;transition:.15s}
+.chips button:hover{border-color:var(--sage2)}
+.chips button.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.out{background:var(--mata);color:var(--perola);border-radius:22px;padding:36px;display:flex;flex-direction:column}
+.out h3{color:var(--perola);font-size:30px}
+.out .msg{background:rgba(245,240,230,.08);border:1px solid rgba(245,240,230,.2);border-radius:14px;padding:18px;font-size:15px;line-height:1.7;margin:16px 0 20px;flex:1;white-space:pre-line}
+.out .acts .btn{flex:1;justify-content:center}
+.small{font-size:12px;color:#a9b5a8;margin-top:12px}
+.filters{margin-bottom:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.home{background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:transform .3s,box-shadow .3s,opacity .8s}
+.home:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,42,30,.12)}
+.home.hide{display:none}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;color:var(--mata);font-size:13px;font-weight:600;position:relative;overflow:hidden}
+.ph:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(212,175,90,.45),transparent 40%);transition:transform .6s}
+.home:hover .ph:before{transform:scale(1.5)}
+.home .b{padding:22px}
+.tagb{font-size:12px;font-weight:600;color:var(--sage)}
+.home h3{font-size:24px;margin:4px 0 6px}
+.meta{font-size:14px;color:var(--muted)}
+.creci{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:#7a807b}
+.note{margin-top:20px;font-size:13px;color:#7a807b}
+.soon{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;background:linear-gradient(135deg,#E9DFCB,#D3DDCF);border-radius:22px;padding:44px}
+.soon h3{font-size:34px;margin-bottom:8px}.soon p{color:#3d4540;max-width:560px}
+.about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.about img{width:100%;border-radius:10px 10px 220px 220px;display:block}
+.about p{color:#3d4540;margin-bottom:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 30px}
+.num{border-left:2px solid var(--gold2);padding-left:14px}
+.num b{display:block;font-size:42px;line-height:1}
+.num span{font-size:13px;color:var(--muted)}
+.tl{display:flex;gap:8px;flex-wrap:wrap}
+.tl button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 15px;font:500 13px Inter,sans-serif;color:var(--mata);cursor:pointer;min-height:44px}
+.tl button.on{background:var(--gold2);border-color:var(--gold2)}
+.tlt{margin-top:14px;background:var(--bg);border-radius:14px;padding:18px 20px;font-size:15px;color:#3d4540;min-height:84px}
+.regs{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+.rlist{display:grid;gap:10px}
+.rlist button{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 22px;cursor:pointer;text-align:left;font:inherit;color:var(--mata);transition:.2s}
+.rlist button b{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500}
+.rlist button span{font-size:13px;color:var(--muted)}
+.rlist button.on{background:var(--mata);border-color:var(--mata);color:var(--perola)}
+.rlist button.on span{color:#cfd8cc}
+.rpanel{background:var(--perola);border-radius:22px;padding:36px}
+.rpanel svg{width:100%;height:auto;display:block;margin-bottom:18px;border-radius:14px}
+.rpanel h3{font-size:32px;margin-bottom:8px}
+.rpanel p{color:#3d4540}
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--mata);display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:Inter,sans-serif;font-size:22px;color:var(--gold);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:#3d4540;max-width:700px}
+.contact{position:relative;overflow:hidden;text-align:center;color:var(--perola);background:var(--mata)}
+.contact video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.contact .wrap{position:relative}
+.contact h2{color:var(--perola)}
+.contact .sub{color:#d8e0d6;margin:0 auto 34px}
+.contact .acts{justify-content:center}
+.contact .show{margin-top:18px;font-size:13px;color:#cfd8cc}
+footer{background:#001a12;color:#a9b5a8;font-size:13px;padding:34px 0 90px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--perola)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:25;background:var(--mata);color:var(--perola);text-decoration:none;border-radius:999px;padding:14px 20px;font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(0,42,30,.3);display:flex;gap:8px;align-items:center;transform:translateY(120px);transition:transform .4s}
+.wa.up{transform:none}
+.wa i{width:9px;height:9px;border-radius:50%;background:#7ed38f;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(126,211,143,.7)}70%{box-shadow:0 0 0 10px rgba(126,211,143,0)}100%{box-shadow:0 0 0 0 rgba(126,211,143,0)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (max-width:900px){
+  nav{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 24px 26px;border-bottom:1px solid var(--line);gap:18px;align-items:flex-start}
+  nav.open{display:flex}
+  #menu{display:block}
+  .hero .wrap,.about .wrap,.vc,.qbox,.regs,.steps{grid-template-columns:1fr}
+  .hero .wrap{gap:36px;padding-top:40px}
+  .grid3{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .tabs button{flex:none}
+  .stage,.vc .card,.qs,.out,.rpanel{padding:28px}
+  .stage ul{grid-template-columns:1fr}
+  .badge{left:12px;bottom:16px}
+  section{padding:68px 0}
+  .film{height:70vh}
+  .brand b{font-size:22px}.brand span{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#topo"><b>Paula Gutérres</b><span>Corretora de Imóveis · Associada REMAX Soma Prime</span></a>
+    <button id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#metodo">Como trabalho</a>
+      <a href="#busca">Encontrar imóvel</a>
+      <a href="#imoveis">Imóveis</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">Dúvidas</a>
+      <a class="btn dark" href="#contato">Fale comigo</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="kicker rv">Balneário Camboriú · Centro e Barra Sul</span>
+      <h1 class="rv d1">O imóvel certo para <span class="rot" id="rot">morar</span> perto do mar.</h1>
+      <p class="lead rv d2">Sou a Paula, corretora associada da REMAX Soma Prime. Ajudo proprietários a vender pelo preço certo e compradores a encontrar o apartamento certo em Balneário, em português, inglês ou espanhol.</p>
+      <div class="acts rv d3">
+        <a class="btn dark" href="#contato">Quero avaliar meu imóvel</a>
+        <a class="btn line" href="#busca">Estou procurando um imóvel</a>
+      </div>
+      <p class="id rv d3"><b>Paula Gutérres</b> · Corretora de Imóveis · Associada REMAX Soma Prime · CRECI 11827-J</p>
+    </div>
+    <div class="pic rv d2">
+      <img id="heroimg" src="img/paula-varanda.jpg" alt="Paula Gutérres, corretora de imóveis em Balneário Camboriú">
+      <div class="badge">
+        <small>Atendimento em</small>
+        <div class="langs" id="langs">
+          <button class="on" data-h="Olá! Vamos conversar sobre o seu imóvel?">PT</button>
+          <button data-h="Hi! Let's talk about your next home.">EN</button>
+          <button data-h="¡Hola! ¿Hablamos de tu próximo hogar?">ES</button>
+        </div>
+        <div class="hello" id="hello">Olá! Vamos conversar sobre o seu imóvel?</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="film">
+  <video id="v1" autoplay muted loop playsinline poster="video/bc-desktop.jpg">
+    <source src="video/bc-mobile.mp4" type="video/mp4" media="(max-width:700px)">
+    <source src="video/bc-desktop.mp4" type="video/mp4">
+  </video>
+  <button class="pause" id="pause" aria-label="Pausar vídeo">❚❚</button>
+  <div class="cap"><div class="wrap">
+    <h2 class="rv">Balneário Camboriú, rua por rua.</h2>
+    <p class="rv d1">Conheço as portarias, os prédios e a história de cada quadra perto da Avenida Atlântica.</p>
+  </div></div>
+</div>
+
+<section id="metodo">
+  <div class="wrap">
+    <span class="kicker rv">Como eu trabalho</span>
+    <h2 class="rv">Menos anúncio solto, mais método.</h2>
+    <p class="sub rv">Clique em cada etapa para ver o que acontece com o seu imóvel, do primeiro café até a escritura.</p>
+    <div class="steps rv">
+      <div class="tabs" id="tabs"></div>
+      <div class="stage" id="stage"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="switch rv" id="switch">
+      <button class="on" data-k="v">Quero vender</button>
+      <button data-k="c">Quero comprar</button>
+    </div>
+    <div class="vc" id="vc"></div>
+  </div>
+</section>
+
+<section class="quiz" id="busca">
+  <div class="wrap">
+    <span class="kicker rv">Encontre seu imóvel</span>
+    <h2 class="rv">Me conte o que você procura.</h2>
+    <p class="sub rv">Escolha as opções e eu recebo um resumo pronto. Depois mando uma seleção sob medida, com imóveis de toda a rede REMAX.</p>
+    <div class="qbox rv">
+      <div class="qs" id="qs"></div>
+      <div class="out">
+        <h3>Seu resumo</h3>
+        <div class="msg" id="msg"></div>
+        <div class="acts">
+          <a class="btn gold" id="send" href="#">Enviar pelo WhatsApp</a>
+          <button class="btn line w" id="copy">Copiar</button>
+        </div>
+        <p class="small">WhatsApp: (47) 99174-8264</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="imoveis">
+  <div class="wrap">
+    <span class="kicker rv">Imóveis</span>
+    <h2 class="rv">Imóveis selecionados</h2>
+    <p class="sub rv">Captações exclusivas e oportunidades da rede REMAX em Balneário Camboriú.</p>
+    <div class="filters chips rv" id="filters">
+      <button class="on" data-f="todos">Todos</button>
+      <button data-f="Centro">Centro</button>
+      <button data-f="Barra Sul">Barra Sul</button>
+      <button data-f="Frente mar">Frente mar</button>
+    </div>
+    <div class="grid3" id="homes"></div>
+    <p class="note">Prévia: os imóveis acima são exemplos de layout. Só entram imóveis com contrato assinado.</p>
+  </div>
+</section>
+
+<section class="about" id="sobre" style="background:var(--perola)">
+  <div class="wrap">
+    <img class="rv" src="img/paula-pedra.jpg" alt="Retrato de Paula Gutérres">
+    <div>
+      <span class="kicker rv">Sobre mim</span>
+      <h2 class="rv">Do mundo para Balneário Camboriú.</h2>
+      <p class="rv">Passei anos como comissária de bordo internacional e aprendi a me sentir em casa em lugares novos. Hoje moro em Balneário e já comprei e vendi meus próprios imóveis. Sei o peso dessa decisão, por isso trabalho com calma, transparência e atenção aos detalhes.</p>
+      <div class="nums rv">
+        <div class="num"><b data-n="15" data-s="+">15+</b><span>países vividos e visitados</span></div>
+        <div class="num"><b data-n="3">3</b><span>idiomas no atendimento</span></div>
+        <div class="num"><b data-n="1">1</b><span>rede global: REMAX</span></div>
+      </div>
+      <div class="tl rv" id="tl"></div>
+      <div class="tlt rv" id="tlt"></div>
+    </div>
+  </div>
+</section>
+
+<section id="regioes">
+  <div class="wrap">
+    <span class="kicker rv">Onde eu atuo</span>
+    <h2 class="rv">Regiões de atuação</h2>
+    <p class="sub rv">Toque em uma região para ver onde estou todos os dias.</p>
+    <div class="regs rv">
+      <div class="rlist" id="rlist"></div>
+      <div class="rpanel" id="rpanel"></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker rv">Dúvidas</span>
+    <h2 class="rv">Perguntas frequentes</h2>
+    <div class="faq rv" id="faqs"></div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <video autoplay muted loop playsinline poster="video/mar-desktop.jpg"><source src="video/mar-desktop.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <span class="kicker" style="color:var(--gold2)">Contato</span>
+    <h2>Vamos conversar sobre o seu imóvel?</h2>
+    <p class="sub">Me chame no WhatsApp ou mande um e-mail. Respondo no mesmo dia.</p>
+    <div class="acts">
+      <a class="btn gold" href="https://wa.me/5547991748264">WhatsApp</a>
+      <a class="btn line w" href="mailto:paulaguterres@remax.com.br">E-mail</a>
+      <a class="btn line w" href="https://instagram.com/somaya.comunica">Instagram</a>
+    </div>
+    <p class="show">WhatsApp (47) 99174-8264 · paulaguterres@remax.com.br · @somaya.comunica</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Paula Gutérres</b> · Corretora de Imóveis<br>Associada REMAX Soma Prime · CRECI 11827-J · Balneário Camboriú, SC</div>
+    <div>Cada escritório REMAX tem propriedade e operação independentes.<br>© 2026 Paula Gutérres</div>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/5547991748264"><i></i>Fale comigo</a>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const WA='5547991748264';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const refade=el=>{el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')};
+const pick=(sel,b)=>{$$(sel).forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+
+const nav=$('#nav'), menu=$('#menu');
+menu.onclick=()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'✕':'☰'};
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰'}));
+
+const bar=$('#bar'), wa=$('#wa'), img=$('#heroimg');
+const onScroll=()=>{const h=document.documentElement;const y=h.scrollTop;bar.style.width=(y/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';wa.classList.toggle('up',y>600);if(!reduce&&y<900)img.style.transform='translateY('+(y*.08)+'px)'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const words=['morar','investir','vender','recomeçar'];let wi=0;const rot=$('#rot');
+if(!reduce)setInterval(()=>{rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out')},350)},2600);
+
+$$('#langs button').forEach(b=>b.onclick=()=>{pick('#langs button',b);const h=$('#hello');h.textContent=b.dataset.h;refade(h)});
+
+const v=$('#v1'),p=$('#pause');p.onclick=()=>{if(v.paused){v.play();p.textContent='❚❚'}else{v.pause();p.textContent='▶'}};
+
+const steps=[
+ {t:'Café e escuta',d:'Começamos com uma conversa sem pressa sobre o imóvel, o seu prazo e o que você espera da venda.',l:['Visita ao imóvel','Documentação inicial','Seus objetivos e prazo','Sem compromisso']},
+ {t:'Avaliação com dados',d:'Preparo uma análise comparativa de mercado (ACM) com vendas e ofertas reais do seu prédio e da sua rua.',l:['Comparáveis reais','Preço por m² da região','Faixa de preço sugerida','Relatório por escrito']},
+ {t:'Preparação',d:'Antes de anunciar, deixamos o imóvel pronto para encantar na primeira visita e na primeira foto.',l:['Fotos profissionais','Vídeo e tour','Pequenos ajustes','Descrição bem escrita']},
+ {t:'Divulgação',d:'O imóvel entra na rede REMAX e nos principais portais, com um plano de marketing com prazos.',l:['Portal REMAX','Portais parceiros','Redes sociais','Rede de corretores']},
+ {t:'Visitas e proposta',d:'Organizo as visitas, filtro os interessados e te mando retorno frequente até a melhor proposta.',l:['Visitas agendadas','Relatório de retornos','Negociação','Proposta por escrito']},
+ {t:'Até a escritura',d:'Acompanho cada passo da documentação até a assinatura e a entrega das chaves.',l:['Contrato','Certidões','Financiamento','Entrega das chaves']}
+];
+let si=0,timer;
+const tabs=$('#tabs'),stage=$('#stage');
+tabs.innerHTML=steps.map((s,i)=>`<button data-i="${i}"><i>${i+1}</i>${s.t}</button>`).join('');
+const show=i=>{si=i;$$('#tabs button').forEach((b,j)=>b.classList.toggle('on',j===i));const s=steps[i];
+ stage.innerHTML=`<div class="fade"><span class="kicker">Etapa ${i+1} de ${steps.length}</span><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="prog"><span id="pg"></span></div></div>`;
+ const pg=$('#pg');if(reduce){pg.style.width=((i+1)/steps.length*100)+'%';return}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{pg.style.transition='width 6s linear';pg.style.width='100%'}))};
+const auto=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>show((si+1)%steps.length),6000)};
+$$('#tabs button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);auto()});
+show(0);
+const stageObs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting?auto():clearInterval(timer)));stageObs.observe(stage);
+
+const vc={
+ v:{k:'Para quem vende',h:'Quer vender seu apartamento?',p:'Faço uma avaliação gratuita, com a ACM do seu imóvel e um plano de marketing por escrito.',b:'Avaliar meu imóvel',to:'#contato',l:[['Preço certo','Baseado em vendas e ofertas reais da sua rua'],['Plano com prazos','Você sabe o que acontece em cada semana'],['Retorno frequente','Relatório de visitas e de cada interessado'],['Contrato claro','Sem letras miúdas e sem surpresas']]},
+ c:{k:'Para quem compra',h:'Procurando um imóvel perto do mar?',p:'Você me conta o que precisa e eu filtro o mercado, inclusive imóveis de toda a rede REMAX.',b:'Montar minha busca',to:'#busca',l:[['Seleção sob medida','Só o que combina com você, sem perder tempo'],['Visitas por vídeo','Ideal para quem mora longe ou no exterior'],['Atendimento em 3 idiomas','Português, inglês e espanhol'],['Do sinal à chave','Apoio no financiamento e na documentação']]}
+};
+const drawVC=k=>{const d=vc[k];$('#vc').innerHTML=`<div class="card fade"><span class="kicker" style="color:var(--gold2)">${d.k}</span><h3>${d.h}</h3><p>${d.p}</p><a class="btn gold" href="${d.to}">${d.b}</a></div><div class="list">${d.l.map((x,i)=>`<div class="fade" style="animation-delay:${i*.08}s"><span class="dot">${i+1}</span><p><b>${x[0]}</b><span>${x[1]}</span></p></div>`).join('')}</div>`};
+$$('#switch button').forEach(b=>b.onclick=()=>{pick('#switch button',b);drawVC(b.dataset.k)});
+drawVC('v');
+
+const Q=[
+ {k:'obj',t:'Para quê?',o:['Morar','Investir','Temporada','Ainda não sei']},
+ {k:'bairro',t:'Onde?',o:['Centro','Barra Sul','Frente mar','Pode sugerir']},
+ {k:'quartos',t:'Quantos quartos?',o:['1','2','3','4 ou mais']},
+ {k:'valor',t:'Faixa de valor',o:['Até R$ 1 mi','R$ 1 a 2 mi','R$ 2 a 4 mi','Acima de R$ 4 mi']},
+ {k:'quando',t:'Quando?',o:['Agora','Em 3 meses','Em 6 meses ou mais']}
+];
+const ans={obj:'Morar',bairro:'Centro',quartos:'3',valor:'R$ 1 a 2 mi',quando:'Agora'};
+$('#qs').innerHTML=Q.map(q=>`<div class="q"><label>${q.t}</label><div class="chips" data-k="${q.k}">${q.o.map(o=>`<button class="${ans[q.k]===o?'on':''}">${o}</button>`).join('')}</div></div>`).join('');
+const txt=()=>`Olá, Paula! Vi seu site.\nProcuro um imóvel para ${ans.obj==='Ainda não sei'?'morar ou investir':ans.obj.toLowerCase()} em Balneário Camboriú.\nRegião: ${ans.bairro}\nQuartos: ${ans.quartos}\nValor: ${ans.valor}\nQuando: ${ans.quando}`;
+const upd=()=>{const t=txt();const m=$('#msg');m.textContent=t;refade(m);$('#send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
+$$('#qs .chips').forEach(c=>c.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...c.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');ans[c.dataset.k]=b.textContent;upd()});
+upd();
+$('#copy').onclick=async()=>{const c=$('#copy');try{await navigator.clipboard.writeText(txt());c.textContent='Copiado ✓'}catch(e){c.textContent='Não deu'}setTimeout(()=>c.textContent='Copiar',2000)};
+
+const H=[];
+if(!H.length){$('#filters').style.display='none';$('.note').style.display='none';
+ $('#homes').outerHTML=`<div class="soon rv"><div><span class="kicker">Em breve</span><h3>Minhas primeiras captações chegam aqui.</h3><p>Enquanto isso, me conte o que você procura e eu monto uma seleção com imóveis de toda a rede REMAX em Balneário Camboriú.</p></div><a class="btn dark" href="#busca">Montar minha busca</a></div>`;
+}else{
+$('#homes').innerHTML=H.map((x,i)=>`<article class="home rv d${i%3+1}" data-t="${x.t.join('|')}"><div class="ph" style="background:linear-gradient(135deg,${x.c})">Foto do imóvel</div><div class="b"><span class="tagb">${x.r}</span><h3>${x.h}</h3><p class="meta">${x.m}</p><p class="creci">Paula Gutérres · REMAX Soma Prime · CRECI 11827-J</p></div></article>`).join('');
+$$('#filters button').forEach(b=>b.onclick=()=>{pick('#filters button',b);const f=b.dataset.f;$$('.home').forEach(h=>{const hide=f!=='todos'&&!h.dataset.t.split('|').includes(f);h.classList.toggle('hide',hide);if(!hide)refade(h)})});
+}
+
+const T=[['São Leopoldo','Nasci no Rio Grande do Sul, de onde trago o jeito acolhedor de receber.'],['Nos céus','Como comissária de bordo internacional, conheci mais de 15 países e muitas formas de morar.'],['San Diego','Morar na Califórnia me ensinou como um estrangeiro escolhe uma cidade nova.'],['Balneário','Aqui fiz minha casa, comprei e vendi meus imóveis e hoje ajudo outras pessoas a fazer o mesmo.']];
+$('#tl').innerHTML=T.map((x,i)=>`<button class="${i?'':'on'}" data-i="${i}">${x[0]}</button>`).join('');
+const tlt=$('#tlt');tlt.textContent=T[0][1];
+$$('#tl button').forEach(b=>b.onclick=()=>{pick('#tl button',b);tlt.textContent=T[+b.dataset.i][1];refade(tlt)});
+
+const R=[
+ {n:'Centro',s:'Foco principal',d:'Prédios selecionados perto da Avenida Atlântica, nas Ruas 401, 501 e 700, na Alvin Bauer e na Av. Brasil.',p:[[150,66]]},
+ {n:'Barra Sul',s:'Perto da agência',d:'Frente mar e quadra mar no sul da orla, perto do Pontal e da REMAX Soma Prime.',p:[[238,84]]},
+ {n:'Praia Brava',s:'Indicações',d:'Atendo por indicação e em parceria com colegas da rede.',p:[[48,40]]},
+ {n:'Toda a rede',s:'Litoral de SC',d:'Pela rede REMAX, encontro imóveis em todo o litoral catarinense para você.',p:[[48,40],[150,66],[238,84]]}
+];
+$('#rlist').innerHTML=R.map((r,i)=>`<button class="${i?'':'on'}" data-i="${i}"><b>${r.n}</b><span>${r.s}</span></button>`).join('');
+const drawR=i=>{const r=R[i];
+ const pins=r.p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#D4AF5A" opacity=".35">${reduce?'':'<animate attributeName="r" values="8;20;8" dur="2s" repeatCount="indefinite"/>'}</circle><circle cx="${x}" cy="${y}" r="6" fill="#B8913F"/>`).join('');
+ $('#rpanel').innerHTML=`<div class="fade"><svg viewBox="0 0 300 140" aria-hidden="true"><rect width="300" height="140" fill="#E9DFCB"/><path d="M0 70 C40 50 70 60 110 78 S200 95 300 98 L300 140 L0 140Z" fill="#9DB09A" opacity=".6"/><path d="M0 92 C60 78 110 92 160 104 S260 118 300 114 L300 140 L0 140Z" fill="#5F7A62" opacity=".6"/><text x="16" y="128" font-size="10" fill="#F5F0E6" font-family="Inter">Oceano Atlântico</text>${pins}</svg><span class="kicker">${r.s}</span><h3>${r.n}</h3><p>${r.d}</p></div>`};
+$$('#rlist button').forEach(b=>b.onclick=()=>{pick('#rlist button',b);drawR(+b.dataset.i)});
+drawR(0);
+
+const F=[
+ ['A avaliação do meu imóvel tem custo?','Não. A primeira conversa e a análise comparativa de mercado (ACM) são gratuitas e sem compromisso.'],
+ ['Por que vender com uma corretora REMAX?','Seu imóvel ganha a divulgação de uma das maiores redes imobiliárias do mundo, com corretores parceiros que trazem compradores.'],
+ ['Você atende quem mora fora do Brasil?','Sim. Faço visitas por vídeo, envio relatórios e atendo em português, inglês e espanhol.'],
+ ['Preciso dar exclusividade?','A exclusividade permite um plano de marketing completo e com prazos. Explico tudo na primeira conversa, com o contrato em mãos.'],
+ ['Quanto tempo leva para vender?','Depende do preço, do imóvel e do momento do mercado. A ACM mostra quanto tempo imóveis parecidos levaram para vender na sua região.']
+];
+$('#faqs').innerHTML=F.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+$$('#faqs details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#faqs details').forEach(o=>{if(o!==d)o.open=false})}));
+
+const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(reduce)return;let t0=null;const st=t=>{if(t0===null)t0=t;const k=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-(1-k)**3))+s;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+
+const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);revealObs.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>revealObs.observe(el));
+}
+</script>
+</body>
+</html>
