@@ -120,6 +120,36 @@ h1{font-size:clamp(42px,6vw,66px);line-height:1.03;margin-bottom:22px}
 .meta{font-size:14px;color:var(--muted)}
 .creci{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:#7a807b}
 .note{margin-top:20px;font-size:13px;color:#7a807b}
+.home{cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;display:block;width:100%}
+.home .ph{background-size:cover;background-position:center}
+.home .ph:before{display:none}
+.home .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}
+.home:hover .ph img{transform:scale(1.06)}
+.price{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--mata);font-weight:600;margin-top:8px}
+.price s{font-size:16px;color:#9a9f9b;margin-left:8px;font-weight:500}
+.pill{position:absolute;left:14px;top:14px;background:var(--bg);color:var(--mata);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px}
+.pcount{position:absolute;right:14px;bottom:14px;background:rgba(0,42,30,.75);color:var(--perola);font-size:12px;padding:5px 10px;border-radius:999px}
+dialog{margin:auto;border:0;padding:0;border-radius:22px;max-width:min(980px,94vw);width:100%;background:var(--bg);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(0,26,18,.7)}
+.mx{display:grid;grid-template-columns:1.3fr 1fr}
+.gal{position:relative;background:#000}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;min-height:420px;scrollbar-width:none}
+.gal{overflow:hidden}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(245,240,230,.85);color:var(--mata);font-size:20px;cursor:pointer}
+.gprev{left:12px}.gnext{right:12px}
+.gc{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,42,30,.75);color:var(--perola);font-size:12px;padding:4px 10px;border-radius:999px}
+.info{padding:32px;overflow:auto;max-height:92vh}
+.info h3{font-size:32px;line-height:1.1;margin:4px 0 6px}
+.info .addr{font-size:14px;color:var(--muted)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.specs div{background:var(--perola);border-radius:10px;padding:10px 12px;font-size:14px}
+.specs b{display:block;color:var(--mata)}
+.lazer{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 20px}
+.lazer span{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px}
+.x{position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--mata);font-size:20px;cursor:pointer}
+@media (max-width:800px){.mx{grid-template-columns:1fr}.slides{height:auto;min-height:0;aspect-ratio:4/3}.info{max-height:none;padding:24px}dialog{overflow:auto}}
 .soon{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;background:linear-gradient(135deg,#E9DFCB,#D3DDCF);border-radius:22px;padding:44px}
 .soon h3{font-size:34px;margin-bottom:8px}.soon p{color:#3d4540;max-width:560px}
 .about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
@@ -296,14 +326,9 @@ footer b{color:var(--perola)}
     <span class="kicker rv">Imóveis</span>
     <h2 class="rv">Imóveis selecionados</h2>
     <p class="sub rv">Captações exclusivas e oportunidades da rede REMAX em Balneário Camboriú.</p>
-    <div class="filters chips rv" id="filters">
-      <button class="on" data-f="todos">Todos</button>
-      <button data-f="Centro">Centro</button>
-      <button data-f="Barra Sul">Barra Sul</button>
-      <button data-f="Frente mar">Frente mar</button>
-    </div>
+    <div class="filters chips rv" id="filters"></div>
     <div class="grid3" id="homes"></div>
-    <p class="note">Prévia: os imóveis acima são exemplos de layout. Só entram imóveis com contrato assinado.</p>
+    <p class="note">Imóveis da rede REMAX divulgados com autorização do corretor responsável. Valores sujeitos a alteração.</p>
   </div>
 </section>
 
@@ -367,6 +392,7 @@ footer b{color:var(--perola)}
   </div>
 </footer>
 
+<dialog id="dlg" aria-label="Detalhes do imóvel"></dialog>
 <a class="wa" id="wa" href="https://wa.me/5547991748264"><i></i>Fale comigo</a>
 
 <script>
@@ -435,12 +461,33 @@ $$('#qs .chips').forEach(c=>c.onclick=e=>{const b=e.target.closest('button');if(
 upd();
 $('#copy').onclick=async()=>{const c=$('#copy');try{await navigator.clipboard.writeText(txt());c.textContent='Copiado ✓'}catch(e){c.textContent='Não deu'}setTimeout(()=>c.textContent='Copiar',2000)};
 
-const H=[];
+const H=[
+ {id:'maiori',r:'Itajaí',t:['Itajaí'],h:'Residencial Maiori · apto 1202',addr:'Rua Juvenal Garcia, 400 · Centro de Itajaí, perto da Univali',m:'72 m² · 1 suíte + 1 quarto · 1 vaga',p:'R$ 790.000',old:'R$ 850.000',pill:'Prédio novo',
+  d:'Apartamento semimobiliado em prédio entregue em 2025, com lazer completo no rooftop. Ideal para morar ou investir em locação, perto da Univali.',
+  sp:[['72 m²','área privativa'],['2 quartos','1 suíte + 1 dormitório'],['1 vaga','privativa e espaçosa'],['Semimobiliado','pronto para morar']],
+  lz:['Piscina adulto e infantil','Academia','Salão de festas','Espaço gourmet','Churrasqueiras','Pub e jogos','Brinquedoteca','Coworking','Espaço funcional','Terraço panorâmico'],
+  f:[1,2,3,4,5,6,7,8].map(n=>`img/maiori/maiori-${n}.jpg`)}
+];
 if(!H.length){$('#filters').style.display='none';$('.note').style.display='none';
  $('#homes').outerHTML=`<div class="soon rv"><div><span class="kicker">Em breve</span><h3>Minhas primeiras captações chegam aqui.</h3><p>Enquanto isso, me conte o que você procura e eu monto uma seleção com imóveis de toda a rede REMAX em Balneário Camboriú.</p></div><a class="btn dark" href="#busca">Montar minha busca</a></div>`;
 }else{
-$('#homes').innerHTML=H.map((x,i)=>`<article class="home rv d${i%3+1}" data-t="${x.t.join('|')}"><div class="ph" style="background:linear-gradient(135deg,${x.c})">Foto do imóvel</div><div class="b"><span class="tagb">${x.r}</span><h3>${x.h}</h3><p class="meta">${x.m}</p><p class="creci">Paula Gutérres · REMAX Soma Prime · CRECI 11827-J</p></div></article>`).join('');
+const tags=[...new Set(H.flatMap(x=>x.t))];
+if(tags.length>1)$('#filters').innerHTML=['todos',...tags].map((t,i)=>`<button class="${i?'':'on'}" data-f="${t}">${t==='todos'?'Todos':t}</button>`).join('');
+else $('#filters').style.display='none';
+$('#homes').innerHTML=H.map((x,i)=>`<button class="home rv d${i%3+1}" data-i="${i}" data-t="${x.t.join('|')}" aria-label="Ver fotos e detalhes de ${x.h}"><div class="ph"><img src="${x.f[0]}" alt="${x.h}" loading="lazy"><span class="pill">${x.pill}</span><span class="pcount">${x.f.length} fotos</span></div><div class="b"><span class="tagb">${x.r}</span><h3>${x.h}</h3><p class="meta">${x.m}</p><p class="price">${x.p}${x.old?`<s>${x.old}</s>`:''}</p><p class="creci">Paula Gutérres · REMAX Soma Prime · CRECI 11827-J</p></div></button>`).join('');
 $$('#filters button').forEach(b=>b.onclick=()=>{pick('#filters button',b);const f=b.dataset.f;$$('.home').forEach(h=>{const hide=f!=='todos'&&!h.dataset.t.split('|').includes(f);h.classList.toggle('hide',hide);if(!hide)refade(h)})});
+const dlg=$('#dlg');
+const openH=i=>{const x=H[i];const msg=`Olá, Paula! Vi no seu site o ${x.h} (${x.p}) e quero saber mais.`;
+ dlg.innerHTML=`<button class="x" aria-label="Fechar">✕</button><div class="mx"><div class="gal"><div class="slides" id="slides">${x.f.map((u,j)=>`<img src="${u}" alt="${x.h}, foto ${j+1}">`).join('')}</div><button class="gnav gprev" aria-label="Foto anterior">‹</button><button class="gnav gnext" aria-label="Próxima foto">›</button><span class="gc" id="gc">1 / ${x.f.length}</span></div>
+ <div class="info"><span class="tagb">${x.r}</span><h3>${x.h}</h3><p class="addr">${x.addr}</p><p class="price">${x.p}${x.old?`<s>${x.old}</s>`:''}</p><p style="margin-top:12px;color:#3d4540">${x.d}</p><div class="specs">${x.sp.map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('')}</div><span class="kicker">Lazer no rooftop</span><div class="lazer">${x.lz.map(l=>`<span>${l}</span>`).join('')}</div><div class="acts"><a class="btn dark" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Quero visitar</a></div><p class="creci">Paula Gutérres · REMAX Soma Prime · CRECI 11827-J</p></div></div>`;
+ const sl=$('#slides'),gc=$('#gc'),n=x.f.length;const go=d=>{const w=sl.clientWidth;const k=Math.round(sl.scrollLeft/w);sl.scrollTo({left:((k+d+n)%n)*w,behavior:reduce?'auto':'smooth'})};
+ dlg.querySelector('.gprev').onclick=()=>go(-1);dlg.querySelector('.gnext').onclick=()=>go(1);
+ sl.addEventListener('scroll',()=>{gc.textContent=(Math.round(sl.scrollLeft/sl.clientWidth)+1)+' / '+n},{passive:true});
+ dlg.querySelector('.x').onclick=()=>dlg.close();
+ dlg.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+ dlg.showModal()};
+$$('.home').forEach(b=>b.onclick=()=>openH(+b.dataset.i));
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 }
 
 const T=[['São Leopoldo','Nasci no Rio Grande do Sul, de onde trago o jeito acolhedor de receber.'],['Nos céus','Como comissária de bordo internacional, conheci mais de 15 países e muitas formas de morar.'],['San Diego','Morar na Califórnia me ensinou como um estrangeiro escolhe uma cidade nova.'],['Balneário','Aqui fiz minha casa, comprei e vendi meus imóveis e hoje ajudo outras pessoas a fazer o mesmo.']];
